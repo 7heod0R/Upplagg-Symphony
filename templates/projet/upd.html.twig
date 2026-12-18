@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+
+
+{% block title %}
+    Mise à jour projet
+{% endblock %}
+
+{% block body %}
+        <div class="container p-3 my-3 border">
+
+        <h1>Mise à jour d'un projet</h1>
+        {% form_theme form 'bootstrap_4_layout.html.twig' %}
+        {{ form_start(form) }}
+        {{ form_label(form.nomP,'Nom du projet') }} {{ form_widget(form.nomP) }}
+        <br>
+        {{ form_label(form.schemaP,'Fichier du schéma') }} {{ form_widget(form.schemaP) }}
+        <br>
+        {{ form_label(form.unEspace,'Espace de présentation') }} {{ form_widget(form.unEspace) }}
+        <br>
+        <input type="submit" class="btn btn-primary  custom-btn"/>
+        {{ form_end(form) }}
+    </div>
+    <div class="container p-3 my-3 border">
+        <h2>Matériaux utilisés</h2>
+        <ul class="list-group">
+        {% for element in lesMateriaux %}
+            <li class="list-group-item">{{ element.nomM }} 
+                
+                <a href="{{ path('del_projet_materiau',{ idP: unProjet.id,idM: element.id}) }}">supprimer</a>
+            
+
+            </li>
+
+        {% endfor %}
+        </ul>
+    </div>
+    <div class="container p-3 my-3 border">
+        <h2>Ajouter un materiau</h2>
+        {% form_theme form2 'bootstrap_4_layout.html.twig' %}
+        {{ form_start(form2) }}
+        {{ form_widget(form2) }}
+
+    <input type="submit" class="btn btn-primary custom-btn" value="Ajouter"/>
+        {{ form_end(form2) }}
+    </div>
+{% endblock %}

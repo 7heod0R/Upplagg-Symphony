@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Liste des projets
+{% endblock %}
+
+{% block body %}
+            <div class="container p-3 my-3 border">
+
+        <h2>Les projets</h2>
+    <ul class="list-group">
+    {% for element in lesProjets %}
+        
+        <li class="list-group-item">
+            <a href="{{ path('detail_projet', {id: element.id}) }}">{{ element.nomP }}</a>  
+            <a href="{{ path('upd_projet', {id: element.id}) }}"><button class="btn btn-primary custom-btn">modifier</button></a>
+            <a href="{{ path('del_projet', {id: element.id}) }}"><button class="btn btn-danger">supprimer</button></a>
+        </li>
+
+    {% endfor %}
+    </ul>
+    <br>
+        <a href="{{ path('new_projet') }}"><button class="btn btn-primary custom-btn">ajouter</button></a>
+            </div>
+{% endblock %}

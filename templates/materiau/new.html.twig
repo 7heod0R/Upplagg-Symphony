@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Nouveau materiau
+{% endblock %}
+
+{% block body %}
+            <div class="container p-3 my-3 border">
+
+    <h2>Création d'un matériau</h2>
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+
+    <input type="submit"  value="Enregistrer"/>
+    {{ form_end(form) }}
+            </div>
+
+{% endblock %}

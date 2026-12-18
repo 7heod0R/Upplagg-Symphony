@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Liste des Espaces
+{% endblock %}
+
+{% block body %}
+    <div class="container p-3 my-3 border">
+
+        <h2>Les espaces</h2>
+        <ul class="list-group">
+            {% for element in lesEspaces %}
+                <li class="list-group-item"><a href="{{ path('detail_espace', {id: element.id}) }}">{{ element.nomE }}</a></li>
+
+            {% endfor %}
+        </ul>
+        <br>
+        <a href="{{ path('new_espace') }}"><button class="btn btn-primary custom-btn">ajouter</button></a>
+
+    </div>
+{% endblock %}

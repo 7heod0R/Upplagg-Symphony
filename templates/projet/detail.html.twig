@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Detail d'un projet
+{% endblock %}
+
+{% block body %}
+
+    <div class="container p-3 my-3 border">
+
+        <h1>Projet {{ unProjet.id }}</h1>
+        nom : {{ unProjet.nomP }}<br>
+        schema : {{ unProjet.schemaP }}<br>
+        espace : 
+        {% if unEspace != null %}
+            <a href="{{ path('detail_espace', {id: unEspace.id}) }}">{{ unEspace.nomE }}</a>
+        {% else %}
+            aucun
+        {% endif %}
+    </div>
+    <div class="container p-3 my-3 border">
+
+        <h2>Matériaux utilisés</h2>
+        {% if lesMateriaux  is not empty %}
+            <ul class="list-group">
+                {% for element in lesMateriaux %}
+                    <li class="list-group-item">{{ element.nomM }} <a href="{{ path('del_projet_materiau',{idP: unProjet.id,idM: element.id}) }}">supprimer</a></li>
+
+                {% endfor %}
+
+            </ul>
+        {% else %}
+            aucun
+        {% endif %}
+    </div>
+{% endblock %}

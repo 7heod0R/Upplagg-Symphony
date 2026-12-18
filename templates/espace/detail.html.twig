@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Detail d'un espace
+{% endblock %}
+
+{% block body %}
+    <div class="container p-3 my-3 border">
+
+        <h2>
+            Espace {{ unEspace.nomE }}
+            <a href="{{ path('upd_espace', {id: unEspace.id}) }}"><button class="btn btn-primary  custom-btn">modifier</button></a>
+            <a href="{{ path('del_espace', {id: unEspace.id}) }}"><button class="btn btn-danger">supprimer</button></a>
+
+        </h2>
+    </div>
+    <div class="container p-3 my-3 border">
+        <h2>Projets de l'espace</h2>
+        <ul class="list-group">
+            {% for element in lesProjets %}
+                <li class="list-group-item"><a href="{{ path('detail_projet', {id: element.id}) }}">{{ element.nomP }} </a></li>
+                {% endfor %}
+        </ul>
+
+    </div>
+{% endblock %}
